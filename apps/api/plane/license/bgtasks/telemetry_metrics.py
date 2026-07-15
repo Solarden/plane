@@ -368,14 +368,12 @@ def _collect_and_push_metrics() -> None:
 @shared_task
 def push_instance_metrics():
     """
-    Celery task to push instance metrics to OTEL collector.
+    Disabled in this fork: upstream pushed instance + per-workspace metrics to
+    telemetry.plane.so (OTLP) every 6h and on registration. We do not phone home.
 
-    Replaces the previous span-based tracing approach with OTLP metrics gauges.
-    Scheduled to run every 6 hours via Celery beat.
+    Kept as a no-op (rather than deleting the collector code below or the
+    Celery-beat entry) so the fork's diff stays minimal and a DB-persisted beat
+    schedule can't revive the push. The admin `is_telemetry_enabled` toggle is
+    now a no-op — this returns immediately regardless.
     """
-    logger.debug("Starting push_instance_metrics task")
-    try:
-        _collect_and_push_metrics()
-        logger.debug("Completed push_instance_metrics task")
-    except Exception as e:
-        logger.exception(f"Failed to push instance metrics: {e}")
+    return
