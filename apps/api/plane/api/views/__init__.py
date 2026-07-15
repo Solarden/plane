@@ -41,6 +41,10 @@ from .cycle import (
     CycleArchiveUnarchiveAPIEndpoint,
 )
 
+from .page import (
+    PageListCreateAPIEndpoint,
+    PageDetailAPIEndpoint,
+)
 from .module import (
     ModuleListCreateAPIEndpoint,
     ModuleDetailAPIEndpoint,
