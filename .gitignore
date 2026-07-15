@@ -41,6 +41,9 @@ pnpm-debug.log*
 .env.test.local
 .env.production.local
 
+# Homelab deploy override (box-local, pushed by home-docs deploy-piec.sh — never commit)
+deployments/cli/community/docker-compose.override.yml
+
 # Vercel
 .vercel
 

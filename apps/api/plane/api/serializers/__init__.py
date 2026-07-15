@@ -40,6 +40,10 @@ from .cycle import (
     CycleCreateSerializer,
     CycleUpdateSerializer,
 )
+from .page import (
+    PageCreateSerializer,
+    PageSerializer,
+)
 from .module import (
     ModuleSerializer,
     ModuleIssueSerializer,
